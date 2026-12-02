@@ -19,7 +19,7 @@
     ],
     "require": {
         "php": "~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0",
-        "dotkernel/dot-event": "^4.0.0",
+        "dotkernel/dot-event": "^4.0.0 || ^5.0.0",
         "laminas/laminas-servicemanager": "^4.0",
         "mezzio/mezzio-helpers": "^5.8.0",
         "mezzio/mezzio-template": "^2.4.0",
