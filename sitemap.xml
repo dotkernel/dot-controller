@@ -2,54 +2,82 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://docs.dotkernel.org/dot-controller/</loc>
-         <lastmod>2025-11-03</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://docs.dotkernel.org/dot-controller/v3/configuration/</loc>
-         <lastmod>2025-11-03</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://docs.dotkernel.org/dot-controller/v3/events/</loc>
-         <lastmod>2025-11-03</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://docs.dotkernel.org/dot-controller/v3/installation/</loc>
-         <lastmod>2025-11-03</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://docs.dotkernel.org/dot-controller/v3/overview/</loc>
-         <lastmod>2025-11-03</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://docs.dotkernel.org/dot-controller/v3/plugins/</loc>
-         <lastmod>2025-11-03</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://docs.dotkernel.org/dot-controller/v3/usage/</loc>
-         <lastmod>2025-11-03</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://docs.dotkernel.org/dot-controller/v4/configuration/</loc>
-         <lastmod>2025-11-03</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://docs.dotkernel.org/dot-controller/v4/events/</loc>
-         <lastmod>2025-11-03</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://docs.dotkernel.org/dot-controller/v4/installation/</loc>
-         <lastmod>2025-11-03</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://docs.dotkernel.org/dot-controller/v4/overview/</loc>
-         <lastmod>2025-11-03</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://docs.dotkernel.org/dot-controller/v4/plugins/</loc>
-         <lastmod>2025-11-03</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://docs.dotkernel.org/dot-controller/v4/usage/</loc>
-         <lastmod>2025-11-03</lastmod>
+         <lastmod>2026-12-08</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.dotkernel.org/dot-controller/v5/configuration/</loc>
+         <lastmod>2026-12-08</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.dotkernel.org/dot-controller/v5/events/</loc>
+         <lastmod>2026-12-08</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.dotkernel.org/dot-controller/v5/installation/</loc>
+         <lastmod>2026-12-08</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.dotkernel.org/dot-controller/v5/overview/</loc>
+         <lastmod>2026-12-08</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.dotkernel.org/dot-controller/v5/plugins/</loc>
+         <lastmod>2026-12-08</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.dotkernel.org/dot-controller/v5/upgrading/</loc>
+         <lastmod>2026-12-08</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.dotkernel.org/dot-controller/v5/usage/</loc>
+         <lastmod>2026-12-08</lastmod>
     </url>
 </urlset>
