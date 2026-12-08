@@ -19,7 +19,7 @@ trait DispatchControllerEventsTrait
         string $name,
         array $data = [],
         object|string|null $target = null
-    ): Event|ResponseCollection {
+    ): Event|ResponseInterface|ResponseCollection {
         if (! $this instanceof AbstractController) {
             throw new RuntimeException('Only controllers can dispatch controller events');
         }

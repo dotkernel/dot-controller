@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace DotTest\Controller\Factory;
 
 use Dot\Controller\Factory\PluginManagerFactory as Subject;
+use Dot\Controller\Plugin\PluginInterface;
 use Dot\Controller\Plugin\PluginManager;
 use Dot\Controller\Plugin\TemplatePlugin;
 use Dot\Controller\Plugin\UrlHelperPlugin;
@@ -95,5 +96,74 @@ class PluginManagerFactoryTest extends TestCase
         $this->assertTrue($pluginManager->has('template'));
         $this->assertFalse($pluginManager->has('url'));
         $this->assertInstanceOf(TemplatePlugin::class, $pluginManager->get('template'));
+    }
+
+    /**
+     * @throws ContainerExceptionInterface
+     * @throws NotFoundExceptionInterface
+     */
+    public function testInvokeWithoutOptionalDependencies(): void
+    {
+        $this->container->method('has')->willReturn(false);
+        $this->container->method('get')->willReturnMap([
+            ['config', ['dot_controller' => ['plugin_manager' => []]]],
+        ]);
+
+        $pluginManager = $this->subject->__invoke($this->container);
+
+        $this->assertFalse($pluginManager->has('url'));
+        $this->assertFalse($pluginManager->has('template'));
+    }
+
+    /**
+     * @throws ContainerExceptionInterface
+     * @throws NotFoundExceptionInterface
+     */
+    public function testInvokeWithAllOptionalDependencies(): void
+    {
+        $this->container->method('has')->willReturn(true);
+        $this->container->method('get')->willReturnMap([
+            [TemplateRendererInterface::class, $this->templateRenderer],
+            [UrlHelper::class, $this->urlHelper],
+            ['config', ['dot_controller' => ['plugin_manager' => []]]],
+        ]);
+
+        $pluginManager = $this->subject->__invoke($this->container);
+
+        $this->assertInstanceOf(UrlHelperPlugin::class, $pluginManager->get('url'));
+        $this->assertInstanceOf(TemplatePlugin::class, $pluginManager->get('template'));
+    }
+
+    /**
+     * @throws ContainerExceptionInterface
+     * @throws NotFoundExceptionInterface
+     */
+    public function testInvokeAppliesPluginManagerConfig(): void
+    {
+        $customPlugin = new class implements PluginInterface {
+        };
+
+        $config = [
+            'dot_controller' => [
+                'plugin_manager' => [
+                    'services' => [
+                        'custom' => $customPlugin,
+                    ],
+                    'aliases'  => [
+                        'customAlias' => 'custom',
+                    ],
+                ],
+            ],
+        ];
+
+        $this->container->method('has')->willReturn(false);
+        $this->container->method('get')->willReturnMap([
+            ['config', $config],
+        ]);
+
+        $pluginManager = $this->subject->__invoke($this->container);
+
+        $this->assertSame($customPlugin, $pluginManager->get('custom'));
+        $this->assertSame($customPlugin, $pluginManager->get('customAlias'));
     }
 }

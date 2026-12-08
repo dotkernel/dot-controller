@@ -10,6 +10,7 @@ use Dot\Controller\Plugin\PluginInterface;
 use Dot\Controller\Plugin\PluginManager;
 use Laminas\Diactoros\Response;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\Exception;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
@@ -132,5 +133,62 @@ class AbstractControllerTest extends TestCase
         $result = $this->subject->callablePlugin('paramValue');
 
         $this->assertSame('Mock plugin called with parameter: paramValue', $result);
+    }
+
+    public function testPluginPassesOptionsToPluginManager(): void
+    {
+        $options = ['option' => 'value'];
+
+        $this->pluginManager->expects($this->once())
+            ->method('build')
+            ->with('somePlugin', $options)
+            ->willReturn($this->plugin);
+
+        $this->subject->setPluginManager($this->pluginManager);
+
+        $this->assertSame($this->plugin, $this->subject->plugin('somePlugin', $options));
+    }
+
+    public function testPluginWithoutPluginManagerThrows(): void
+    {
+        $controller = $this->subject;
+
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessage('Controller plugin manager not set for controller `' . $controller::class . '`');
+
+        $controller->plugin('somePlugin');
+    }
+
+    public function testCallWithoutPluginManagerThrows(): void
+    {
+        $this->expectException(RuntimeException::class);
+
+        $this->subject->somePlugin();
+    }
+
+    public function testProcessReturnsDispatchResponse(): void
+    {
+        $response = $this->subject->process($this->request, $this->handler);
+
+        $this->assertInstanceOf(Response::class, $response);
+    }
+
+    /**
+     * @return iterable<string, array{0: string, 1: string}>
+     */
+    public static function actionToMethodProvider(): iterable
+    {
+        yield 'simple' => ['index', 'indexAction'];
+        yield 'dash' => ['change-password', 'changePasswordAction'];
+        yield 'underscore' => ['change_password', 'changePasswordAction'];
+        yield 'dot' => ['change.password', 'changePasswordAction'];
+        yield 'multiple separators' => ['a-b_c.d', 'aBCDAction'];
+        yield 'empty' => ['', 'Action'];
+    }
+
+    #[DataProvider('actionToMethodProvider')]
+    public function testGetMethodFromActionVariants(string $action, string $expectedMethod): void
+    {
+        $this->assertSame($expectedMethod, Subject::getMethodFromAction($action));
     }
 }

@@ -76,4 +76,44 @@ class DispatchControllerEventsTraitTest extends TestCase
         $this->assertSame($targetObject, $result->getTarget());
         $this->assertSame($data, $result->getParam('data'));
     }
+
+    public function testDispatchEventWithStringTarget(): void
+    {
+        $result = $this->subject->dispatchEvent('test.event.name', [], 'string-target');
+
+        $this->assertInstanceOf(ControllerEvent::class, $result);
+        $this->assertSame('string-target', $result->getTarget());
+    }
+
+    public function testDispatchEventReturnsResponseFromListenerAndStopsPropagation(): void
+    {
+        $eventName        = 'test.event.name';
+        $listenerResponse = new Response();
+        $lateListenerRan  = false;
+
+        $this->subject->getEventManager()->attach($eventName, fn (): ResponseInterface => $listenerResponse, 10);
+        $this->subject->getEventManager()->attach(
+            $eventName,
+            function () use (&$lateListenerRan): void {
+                $lateListenerRan = true;
+            },
+            1
+        );
+
+        $result = $this->subject->dispatchEvent($eventName);
+
+        $this->assertSame($listenerResponse, $result);
+        $this->assertFalse($lateListenerRan);
+    }
+
+    public function testDispatchEventReturnsEventWhenListenersReturnNonResponseValues(): void
+    {
+        $eventName = 'test.event.name';
+        $this->subject->getEventManager()->attach($eventName, fn (): string => 'not a response');
+
+        $result = $this->subject->dispatchEvent($eventName, ['key' => 'value']);
+
+        $this->assertInstanceOf(ControllerEvent::class, $result);
+        $this->assertSame('value', $result->getParam('key'));
+    }
 }
